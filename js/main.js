@@ -593,46 +593,50 @@ if (!reduceMotion && finePointer) {
 
 }
 
-/* ---------- Copertina: si entra nella parola ----------
-   Lo scorrimento ingrandisce il laccato oliva attorno all'asta della "l"
-   finché la foto del negozio riempie lo schermo. */
+/* ---------- Copertina: l'arco si apre ----------
+   Il negozio è dentro una finestra ad arco; scorrendo l'arco si allarga
+   fino a riempire lo schermo. Solo ritaglio (clip-path), sempre nitido. */
 (function intro() {
   const sec = document.querySelector("[data-intro]");
   if (!sec) return;
-  const svg = sec.querySelector(".intro-mask");
-  const word = sec.querySelector("[data-intro-word]");
+  const stage = sec.querySelector(".intro-sticky");
+  const photo = sec.querySelector(".intro-photo");
   if (reduceMotion) { sec.classList.add("is-static"); return; }
   sec.classList.add("is-animated");
 
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  let box = null;
+
   function measure() {
-    svg.style.transform = "none";
-    // la parola occupa sempre quasi tutta la larghezza disponibile
-    try {
-      const bb = word.getBBox();
-      const pad = bb.width * 0.05;
-      svg.setAttribute("viewBox", `${(bb.x - pad).toFixed(1)} 0 ${(bb.width + pad * 2).toFixed(1)} 560`);
-    } catch { /* resta il viewBox di partenza */ }
-    try {
-      const box = word.getExtentOfChar(3); // la "l": l'asta più spessa e dritta
-      const pt = svg.createSVGPoint();
-      pt.x = box.x + box.width / 2;
-      pt.y = box.y + box.height * 0.62;
-      const sp = pt.matrixTransform(svg.getScreenCTM());
-      const r = svg.getBoundingClientRect();
-      svg.style.transformOrigin = `${sp.x - r.left}px ${sp.y - r.top}px`;
-    } catch { svg.style.transformOrigin = "50% 55%"; }
+    const w = stage.clientWidth;
+    const h = stage.clientHeight;
+    const narrow = w < 700;
+    // l'arco parte sotto il nome e la pronuncia, slanciato come una campana
+    const phon = sec.querySelector(".intro-phon").getBoundingClientRect();
+    const top0 = phon.bottom - stage.getBoundingClientRect().top + (narrow ? 22 : 30);
+    const h0 = Math.max(160, h - top0 - (narrow ? 64 : 70));
+    const w0 = Math.min(h0 * 0.78, narrow ? w * 0.74 : 520);
+    box = { w, h, w0, h0, top0 };
     update();
   }
 
   function update() {
+    if (!box) return;
     const total = Math.max(1, sec.offsetHeight - window.innerHeight);
     const p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / total));
-    const z = Math.min(1, p / 0.62);
-    svg.style.transform = `scale(${1 + Math.pow(z, 2.8) * 120})`;
-    svg.style.opacity = z > 0.9 ? String(Math.max(0, 1 - (z - 0.9) / 0.1)) : "1";
+    const z = ease(Math.min(1, p / 0.6));
+    const { w, h, w0, h0, top0 } = box;
+    const cw = lerp(w0, w, z);
+    const ch = lerp(h0, h, z);
+    const top = lerp(top0, 0, z);
+    const left = (w - cw) / 2;
+    const r = lerp(cw / 2, 0, z);
+    const rb = lerp(14, 0, z);
+    photo.style.clipPath = `inset(${top.toFixed(1)}px ${(w - left - cw).toFixed(1)}px ${(h - top - ch).toFixed(1)}px ${left.toFixed(1)}px round ${r.toFixed(1)}px ${r.toFixed(1)}px ${rb.toFixed(1)}px ${rb.toFixed(1)}px)`;
     sec.style.setProperty("--z", z.toFixed(3));
     sec.style.setProperty("--p", p.toFixed(3));
-    sec.classList.toggle("is-inside", p > 0.58);
+    sec.classList.toggle("is-inside", p > 0.56);
   }
 
   let ticking = false;
