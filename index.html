@@ -32,10 +32,10 @@
   <link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-bg-sm.webp 800w, img/hero-bg.webp 1376w" imagesizes="(max-width: 900px) 100vw, 52vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-bg-sm.webp 800w, img/hero-bg.webp 1376w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=202611082057">
-  <link rel="stylesheet" href="css/style.css?v=202611082057">
+  <link rel="stylesheet" href="css/fonts.css?v=202612151100">
+  <link rel="stylesheet" href="css/style.css?v=202612151100">
 
   <script type="application/ld+json">
   {
@@ -239,27 +239,19 @@
   <main id="main">
 
     <!-- ============ COPERTINA ============
-         La parola è scavata nel laccato oliva: attraverso le lettere si vede
-         il negozio. Scorrendo si entra nella parola e il bancone riempie lo schermo. -->
+         Sotto il nome, il negozio dentro una finestra ad arco (come le campane
+         della vetrina). Scorrendo l'arco si apre fino a riempire lo schermo. -->
     <section class="intro" aria-labelledby="hero-title" data-intro>
       <div class="intro-sticky">
-        <div class="intro-photo"><picture><source type="image/webp" srcset="img/hero-bg-sm.webp 800w, img/hero-bg.webp 1376w" sizes="(max-width: 900px) 100vw, 52vw"><img src="img/hero-bg.jpg" width="1376" height="768" fetchpriority="high" alt="Il bancone in marmo con le paste in vetrina e la scritta Dolci sulla parete verde"></picture></div>
+        <div class="intro-photo"><picture><source type="image/webp" srcset="img/hero-bg-sm.webp 800w, img/hero-bg.webp 1376w" sizes="100vw"><img src="img/hero-bg.jpg" width="1376" height="768" fetchpriority="high" alt="Il bancone in marmo con le paste in vetrina e la scritta Dolci sulla parete verde"></picture></div>
         <div class="intro-shade" aria-hidden="true"></div>
-        <svg class="intro-mask" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-          <defs>
-            <mask id="word-mask" maskUnits="userSpaceOnUse" x="-20000" y="-20000" width="40000" height="40000">
-              <rect x="-20000" y="-20000" width="40000" height="40000" fill="#fff"/>
-              <text x="500" y="340" text-anchor="middle" class="intro-word" data-intro-word>ôfelee</text>
-            </mask>
-          </defs>
-          <rect x="-20000" y="-20000" width="40000" height="40000" fill="#3d4721" mask="url(#word-mask)"/>
-        </svg>
 
         <div class="intro-labels" aria-hidden="true">
           <p class="intro-place">Pasticceria e caffetteria a Merate</p>
+          <p class="intro-word">ôfelee</p>
           <p class="intro-phon"><span>/u.ˈfeː.le/</span> sostantivo maschile, dialetto milanese</p>
-          <p class="intro-cue">Scorri ed entra</p>
         </div>
+        <p class="intro-cue" aria-hidden="true">Scorri</p>
 
         <div class="intro-content">
           <h1 id="hero-title"><span class="visually-hidden">L'Ôfelee: </span>Il pasticcere di Merate</h1>
@@ -785,6 +777,6 @@
     </a>
   </nav>
 
-  <script src="js/main.js?v=202611082057"></script>
+  <script src="js/main.js?v=202612151100"></script>
 </body>
 </html>
