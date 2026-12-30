@@ -1,5 +1,14 @@
 "use strict";
 
+/* ---------- Niente sito dentro siti altrui ----------
+   GitHub Pages non permette di inviare l'intestazione che vieta di mettere
+   la pagina in un riquadro di un altro sito (clickjacking): se succede,
+   la pagina si apre a schermo intero al posto del riquadro. */
+if (window.top !== window.self && /\.github\.io$/.test(window.location.hostname)) {
+  try { window.top.location.replace(window.location.href); }
+  catch { document.documentElement.style.display = "none"; }
+}
+
 /* =========================================================
    L'Ôfelee – script del sito
    ========================================================= */
@@ -114,31 +123,12 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 /* ---------- Immagini ----------
-   Ordine di ricerca per ogni foto:
-   1. foto del singolo prodotto (es. img/croissant.jpg)
-   2. foto della categoria (data-fallback, es. img/colazione.jpg)
-   3. foto stock temporanea di Unsplash per la demo (STOCK_PHOTOS)
-   4. segnaposto color caramello.
-   Appena le foto reali vengono messe in img/, sostituiscono da sole quelle stock. */
-const STOCK_PHOTOS = {
-  "img/hero-bg.jpg": "https://images.unsplash.com/photo-1555507036-ab1e4006aaeb?w=1920&q=80",
-  "img/colazione.jpg": "https://images.unsplash.com/photo-1495474472201-4966687eb190?w=800&q=80",
-  "img/mignon.jpg": "https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?w=800&q=80",
-  "img/torte.jpg": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80",
-  "img/lievitati.jpg": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80",
-};
-
-document.querySelectorAll(".hero-media img, .about-media img, .card-img img, .gallery-item img").forEach((img) => {
-  const local = img.getAttribute("src");
+   Se una foto del singolo prodotto manca, si usa quella della categoria
+   (data-fallback); se manca anche quella resta il segnaposto colorato. */
+document.querySelectorAll(".about-media img, .card-img img, .gallery-item img, .momento-photo img").forEach((img) => {
   const fallback = img.dataset.fallback;
-  // In coda anche tutte le altre foto stock: se un link non funziona,
-  // il riquadro prende la prima foto disponibile invece di restare vuoto.
-  const queue = [fallback, STOCK_PHOTOS[local], STOCK_PHOTOS[fallback], ...Object.values(STOCK_PHOTOS)]
-    .filter((src, i, all) => src && src !== local && all.indexOf(src) === i);
-
   const onFail = () => {
-    const next = queue.shift();
-    if (next) img.src = next;
+    if (fallback && !img.src.endsWith(fallback)) img.src = fallback;
     else img.classList.add("img-missing");
   };
   img.addEventListener("error", onFail);

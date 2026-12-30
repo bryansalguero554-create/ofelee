@@ -66,14 +66,14 @@ impostare propri cookie: valutare con un consulente se serve un banner di consen
 ## Sicurezza
 Il sito è statico: niente database, login, server o librerie di terze parti, quindi non c'è nulla da "bucare" lato server. In più:
 
-- **Content Security Policy** (in `index.html` e in `_headers`): il browser esegue solo script e stili del sito stesso; l'unica risorsa esterna ammessa è la mappa Google. Blocca alla radice iniezioni di codice (XSS).
+- **Content Security Policy** (in `index.html` e in `_headers`): il browser esegue solo script e stili del sito stesso; l'unica risorsa esterna ammessa è la mappa Google (nessuna immagine da siti esterni). Blocca alla radice iniezioni di codice (XSS).
 - **Nessuno stile o script inline**, nessun uso di `innerHTML`: i testi dinamici sono inseriti solo come testo.
 - **Nessun modulo né raccolta di dati**: gli ordini avvengono per telefono.
 - **Link esterni** con `noopener noreferrer`; **mappa** in iframe isolato (`sandbox`), caricata solo quando si arriva alla sezione.
 - **`_headers`**: su Netlify o Cloudflare Pages aggiunge HSTS, protezione dal clickjacking (`frame-ancestors`/`X-Frame-Options`), `nosniff`, `Permissions-Policy` e `Referrer-Policy`.
 
 ### Su GitHub Pages
-GitHub Pages non permette intestazioni personalizzate: valgono le protezioni in `index.html`. Attivare in *Settings → Pages* l'opzione **Enforce HTTPS**.
+GitHub Pages non permette intestazioni personalizzate: valgono le protezioni in `index.html`, più un blocco in `js/main.js` che impedisce di mostrare il sito dentro un riquadro di un altro sito (clickjacking). Attivare in *Settings → Pages* l'opzione **Enforce HTTPS**.
 Per la protezione completa (incluso il clickjacking) si consiglia la pubblicazione su Netlify o Cloudflare Pages, che leggono `_headers`.
 
 ### Account
