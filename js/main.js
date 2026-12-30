@@ -2,11 +2,21 @@
 
 /* ---------- Niente sito dentro siti altrui ----------
    GitHub Pages non permette di inviare l'intestazione che vieta di mettere
-   la pagina in un riquadro di un altro sito (clickjacking): se succede,
-   la pagina si apre a schermo intero al posto del riquadro. */
+   la pagina in un riquadro di un altro sito (clickjacking). Se succede,
+   il contenuto viene nascosto e resta solo un link per aprire il sito vero. */
 if (window.top !== window.self && /\.github\.io$/.test(window.location.hostname)) {
-  try { window.top.location.replace(window.location.href); }
-  catch { document.documentElement.style.display = "none"; }
+  document.documentElement.classList.add("is-framed");
+  document.addEventListener("DOMContentLoaded", () => {
+    const note = document.createElement("p");
+    note.className = "framed-note";
+    const link = document.createElement("a");
+    link.href = window.location.href;
+    link.target = "_top";
+    link.rel = "noopener";
+    link.textContent = "Apri il sito della Pasticceria L'Ôfelee";
+    note.append(link);
+    document.body.append(note);
+  });
 }
 
 /* =========================================================

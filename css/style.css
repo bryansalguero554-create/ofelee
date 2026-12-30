@@ -160,6 +160,10 @@ p { margin: 0 0 1em; }
 .open-status.is-open::before { background: #7bd389; opacity: 1; box-shadow: 0 0 0 4px rgba(123, 211, 137, .22); }
 .open-status.is-closed::before { background: var(--cipria); opacity: 1; }
 
+/* ---------- Sito mostrato dentro un altro sito: solo il link ---------- */
+html.is-framed body > :not(.framed-note) { display: none !important; }
+.framed-note { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center; font-size: 1.1rem; }
+
 /* ---------- Barra stagionale ---------- */
 .season-bar {
   background: var(--fucsia);
